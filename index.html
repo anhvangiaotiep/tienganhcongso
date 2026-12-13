@@ -1,0 +1,84 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bách khoa tiếng Anh công sở</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14283a;--mute:#566b7c;--line:#d5dee5;--main:#0b6e75;--hi:#ffcb47}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b26;--card:#182a39;--ink:#e8f0f5;--mute:#9db1c0;--line:#2d4355;--main:#5cc8c4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+header,main{max-width:960px;margin:auto;padding:16px}h1{font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.2;margin:16px 0}
+h2{font-size:1.15rem;margin:28px 0 8px}p{margin:0;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#14283a;font-weight:600}
+.tabs button{font-weight:800}:focus-visible{outline:3px solid var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card{background:var(--card);border-left:4px solid var(--main);border-radius:6px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.card b{display:block}.card button{padding:2px 10px}a{color:var(--main);font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:12px}summary{cursor:pointer;margin:8px 0;color:var(--main);font-weight:600}
+.big{font-size:1.6rem;font-weight:800;color:var(--ink);margin:12px 0}
+button.flash{display:block;width:100%;min-height:180px;font-size:1.6rem;font-weight:800}
+button.tile{min-height:72px}button.on{border:3px solid var(--main)}
+button.ok{background:#bfecc8;color:#14283a;border-color:#2e8b46}button.no{background:#ffd0cc;color:#14283a;border-color:#c0392b}
+footer{max-width:960px;margin:32px auto 0;padding:8px 16px 32px;border-top:3px solid var(--main)}
+.many{position:relative;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+</style></head><body>
+<header><h1>Bách khoa tiếng Anh cho người đi làm</h1><p>Bấm để chọn nội dung. Bấm “Nghe” để nghe phát âm.</p><nav class="row tabs" id="tabs"></nav></header>
+<main id="app"></main>
+<footer><h2>Trung Tâm Tiếng Anh Giao Tiếp Biên Hoà</h2>
+<p>Số 19/6 Đường Thầy Trần, kp6, p Long Bình, tp Đồng Nai (ngay công viên 30/4 Hố Nai - hông giáo xứ Hà Nội)</p>
+<p>Hotline: <a href="tel:0903774745">0903774745</a> Thầy Trần</p></footer>
+<script src="data.js"></script>
+<script src="skills.js"></script>
+<script src="industries.js"></script>
+<script src="industries2.js"></script>
+<script src="gen.js"></script>
+<script src="games.js"></script>
+<script src="dict.js"></script>
+<script>
+const st={tab:0,std:0,pt:0,sk:0,dept:0,rank:0,sit:0,lv:0};
+const chips=(key,names)=>`<div class="row${names.length>30?' many':''}">${names.map((n,i)=>`<button data-k="${key}" data-v="${i}" aria-pressed="${st[key]===i}">${n}</button>`).join('')}</div>`;
+const spk=(t,l='🔊',r=.9)=>`<button data-say="${t}" data-rate="${r}" aria-label="Nghe">${l}</button>`;
+const box=h=>`<div class="box">${h}</div>`;
+function quiz(q){const[t,...o]=q.split('|'),n=st.pt%o.length;const a=o.map((x,i)=>[x,i===0]);a.push(...a.splice(0,n));
+ return `<p><strong>${t}</strong></p><div class="row">${a.map(([x,ok])=>`<button data-ok="${+ok}">${x}</button>`).join('')}</div>`}
+function skillView(){const std=Object.keys(BANDS)[st.std],[,lv]=BANDS[std][st.pt];
+ const[lt,lq,sp,pr,pm,rt,rq,wt,wm,wq]=SKILLS[lv];
+ const body=[
+  ()=>box(`<div class="row">${spk(lt,'🔊 Nghe')}${spk(lt,'🐢 Nghe chậm',.65)}<button data-stop>Dừng</button></div>${quiz(lq)}<details><summary>Xem lời thoại</summary><p lang="en">${lt}</p></details>`),
+  ()=>`<p>Bấm 🔊, rồi đọc to theo từng câu.</p>${cards(sp)}`+box(`<p><strong>${pr}</strong></p><details><summary>Xem bài mẫu</summary><p lang="en">${pm}</p>${spk(pm,'🔊 Nghe bài mẫu')}</details>`),
+  ()=>box(`<p lang="en">${rt}</p><div class="row">${spk(rt,'🔊 Nghe bài đọc')}</div>${quiz(rq)}`),
+  ()=>box(`<p><strong>${wt}</strong></p><details><summary>Xem bài mẫu</summary><p lang="en">${wm}</p>${spk(wm,'🔊 Nghe')}</details>${quiz(wq)}`)
+ ][st.sk]();
+ return `<h2>Chọn thang điểm</h2>${chips('std',Object.keys(BANDS))}<h2>Chọn mức ${std}</h2>${chips('pt',BANDS[std].map(b=>b[0]))}
+ <p>Nội dung cấp ${CEFR[lv]}. Quy đổi IELTS, TOEIC chỉ mang tính tham khảo.</p><h2>Chọn kỹ năng</h2>${chips('sk',['Nghe','Nói','Đọc','Viết'])}${body}${practice(lv)}`}
+function render(){
+ K.length=0;
+ tabs.innerHTML=chips('tab',['4 kỹ năng','Ngành nghề, chức vụ','Tình huống theo level','Kho học liệu','🎮 Học qua trò chơi','📖 Từ điển']).replace(/^<div class="row">|<\/div>$/g,'');
+ let h='';
+ if(st.tab===0)h=skillView();
+ else if(st.tab===1){const[name,roles,terms,basic,adv]=DEPTS[st.dept];const r=roles.split(',');
+  h=`<h2>Chọn ngành, phòng ban</h2>${chips('dept',DEPTS.map(d=>d[0]))}<h2>Chọn chức vụ</h2>${chips('rank',r.map((x,i)=>`${x} (${RANKS[i]})`))}
+  <h2>Câu dùng ở cấp ${RANKS[st.rank].toLowerCase()}</h2>${cards(RANK_PHRASES[st.rank])}
+  <h2>Thuật ngữ: ${name}</h2>${cards(terms)}<h2>Câu chuyên môn cơ bản</h2>${cards(basic)}<h2>Câu chuyên môn nâng cao</h2>${cards(adv)}<h2>Câu luyện theo thuật ngữ</h2>${cards(DGEN[st.dept])}`;}
+ else if(st.tab===2){h=`<h2>Chọn tình huống</h2>${chips('sit',SITUATIONS.map(s=>s[0]))}<h2>Chọn level</h2>${chips('lv',LEVELS)}${cards(SITUATIONS[st.sit][st.lv+1])}`;}
+ else if(st.tab===4)h=gameView();
+ else if(st.tab===5)h=dictView();
+ else h=Object.entries(RESOURCES).map(([g,l])=>`<h2>${g}</h2><div class="grid">${l.map(([n,u,d])=>`<div class="card"><div><a href="${u}" target="_blank" rel="noopener">${n}</a><p>${d}</p></div></div>`).join('')}</div>`).join('');
+ app.innerHTML=h;
+ app.querySelectorAll('.many').forEach(x=>{const p=x.querySelector('[aria-pressed=true]');if(p)x.scrollTop=p.offsetTop-60});
+}
+const tabs=document.getElementById('tabs'),app=document.getElementById('app');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('stop' in b.dataset){window.speechSynthesis&&speechSynthesis.cancel();return}
+ if(b.dataset.say){if(!window.speechSynthesis){alert('Trình duyệt này không hỗ trợ đọc.');return}speechSynthesis.cancel();
+  b.dataset.say.match(/[^.!?]+[.!?]*/g).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang='en-US';u.rate=+b.dataset.rate;speechSynthesis.speak(u)});return}
+ if(b.dataset.ok){b.textContent=b.textContent.replace(/^[✓✗] /,'');b.textContent=(b.dataset.ok==='1'?'✓ ':'✗ ')+b.textContent;return}
+ if(b.dataset.pg){const[key,m]=K[+b.dataset.pg];P[key]=(+b.dataset.to+m)%m;render();return}
+ if('w' in b.dataset){const bx=b.closest('[data-words]'),line=bx.querySelector('[lang]'),got=line.textContent?line.textContent.split(' '):[];
+  if(b.textContent===bx.dataset.words.split(' ')[got.length]){line.textContent=[...got,b.textContent].join(' ');b.remove()}else b.style.borderColor='red';return}
+ if(b.dataset.g){gameClick(b.dataset.g,+b.dataset.a);return}
+ if(b.dataset.d){D[b.dataset.d]=b.dataset.v;if(b.dataset.d==='l')D.p='';render();return}
+ if(!b.dataset.k)return;if(b.dataset.k==='std')st.pt=0;
+ st[b.dataset.k]=+b.dataset.v;render();});
+render();
+</script></body></html>
