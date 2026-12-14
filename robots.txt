@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /api/
+
 Sitemap: https://tienganhcongso.pages.dev/sitemap.xml
