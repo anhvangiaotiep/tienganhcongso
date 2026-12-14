@@ -1,13 +1,15 @@
-# Bách khoa tiếng Anh công sở
+# Tiếng Anh công sở (bản động) — https://tienganhcongso.pages.dev
+GitHub lưu mã nguồn, Cloudflare Pages chạy trang. GitHub Pages không chạy được phần động.
 
-## Đưa lên GitHub
-1. Giải nén file zip.
-2. Tạo repository mới trên GitHub, chọn **Add file → Upload files**, kéo tất cả file và thư mục `dict` vào rồi **Commit**.
+## 1. Tải lên GitHub
+Giải nén, kéo toàn bộ file và 2 thư mục `functions`, `dict` vào repository, rồi Commit.
 
-## Xuất bản bằng Cloudflare Pages
-1. Trong Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, chọn repository.
-2. Framework preset: **None**. Build command: để trống. Output directory: `/`.
-3. **Save and Deploy**.
+## 2. Cloudflare
+1. **Workers & Pages**: tạo dự án Pages bằng **Connect to Git**, tên `tienganhcongso`, build command trống, output `/`. (Không dùng kiểu kéo thả file: phần động sẽ không chạy.)
+2. **Storage & Databases → D1**: tạo database `tienganh`.
+3. Dự án Pages → **Settings → Bindings → Add → D1 database**: Variable name `DB`, chọn `tienganh`.
+4. **Settings → Variables and Secrets**: thêm Secret `ADMIN_KEY` = mật khẩu dài, khó đoán.
+5. **Deployments → Retry deployment** (bắt buộc sau bước 3, 4). Bảng dữ liệu tự tạo.
 
-## Thêm nội dung
-Sửa `data.js` , `skills.js` hoặc `gen.js`. Mỗi câu viết dạng `English=Tiếng Việt`, cách nhau bằng `|`. Dùng dấu ’ thay cho '.
+## 3. Quản trị
+Mở `/admin`, đăng nhập. Menu giống WordPress: Bài viết, Viết bài mới, Đăng ký học, Bảng điểm.

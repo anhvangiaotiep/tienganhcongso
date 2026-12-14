@@ -45,4 +45,4 @@ function gameBody(){const s=G.s,m=G.mode,n=s.list.length;
  return box(`${head}${listen?`<div class="row">${spk(a[0],'🔊 Nghe')}${spk(a[0],'🐢 Chậm',.65)}</div>`:`<p class="big" lang="en">${a[0]}</p>${spk(a[0])}`}<div class="row">${s.opts.map((o,i)=>gb(o[k],'pick',i,s.picked===null?'':o[0]===a[0]?'ok':s.picked===i?'no':'')).join('')}</div>${s.picked===null?'':gb('Tiếp ›','next')}`)}
 function gameView(){if(!G.s)start();
  const row=(g,l)=>`<div class="row${l.length>30?' many':''}">${l.map((x,i)=>`<button data-g="${g}" data-a="${i}" aria-pressed="${G[g]===i}">${x}</button>`).join('')}</div>`;
- return `<h2>Chọn cách học</h2>${row('mode',MODES)}<h2>Chọn bộ từ, bộ câu</h2>${row('deck',DECKS())}${gameBody()}`}
+ return `<h2>Chọn cách học</h2>${row('mode',MODES)}<h2>Chọn bộ từ, bộ câu</h2>${pick(DECKS(),G.deck,i=>`data-g="deck" data-a="${i}"`)}${gameBody()}`}
